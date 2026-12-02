@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Jogos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Catálogo de Jogos</h1>
+
+        <nav>
+            <a href="#">Favoritos</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="controles">
+            <input type="text" id="campo-busca" placeholder="Buscar jogo por título ou gênero...">
+
+            <form id="form-jogo">
+                <input type="text" id="titulo" placeholder="Título do jogo" required>
+                <input type="text" id="genero" placeholder="Gênero (ex: RPG, Ação)" required>
+                <input type="text" id="plataformas" placeholder="Plataformas (ex: PC - Console)" required>
+                <input type="url" id="imagem" placeholder="URL da capa (https://...)">
+                <button type="submit">Adicionar Jogo</button>
+            </form>
+        </section>
+        <ul id="lista-jogos"></ul>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
