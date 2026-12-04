@@ -19,6 +19,7 @@ nav a {
     color: #9ca3af;
     font-weight: 500;
     transition: color 0,5s;
+    padding: 5px;
 }
 
 nav a:hover {
@@ -27,7 +28,8 @@ nav a:hover {
 
 main {
     padding: 32px;
-    max-width: 1200px; margin: 0 auto;
+    max-width: 1200px; 
+    margin: 0 auto;
 }
 
 ul {
@@ -43,6 +45,14 @@ article{
     overflow: hidden;
     border: 1px solid #232730;
     height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    border: 1px solid #232730;
+}
+
+article:hover {
+    transform: translateY(-6px) scale(1.02); 
+    border-color: #2563eb; 
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5); 
 }
 
 article img {
@@ -118,4 +128,69 @@ article button {
 
 #form-jogo button:hover {
     background: #1d4ed8;
+}
+
+/* Responsividade para celulares e telas pequenas */
+@media (max-width: 600px) {
+    header {
+        padding: 16px;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    /* Faz a busca e os campos do formulário ocuparem 100% da largura com conforto */
+    #campo-busca {
+        max-width: 100%;
+        margin-bottom: 16px;
+    }
+
+    #form-jogo {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #form-jogo input,
+    #form-jogo button {
+        width: 100%;
+        flex: none;
+    }
+
+    /* Coloca 2 cards lado a lado no celular */
+    #lista-jogos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    /* Ajusta a proporção da capa e textos para caberem bem em 2 colunas */
+    article img {
+        height: 190px;
+        object-fit: cover;
+    }
+
+    article div {
+        padding: 10px;
+    }
+
+    article h2 {
+        font-size: 0.95rem;
+    }
+
+    article span {
+        font-size: 0.75rem;
+    }
+
+    article button {
+        padding: 6px;
+        font-size: 0.8rem;
+        margin-top: 8px;
+    }
 }
