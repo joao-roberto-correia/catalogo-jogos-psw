@@ -1,144 +1,93 @@
-let jogos = [
-    {
-        id: 1,
-        titulo: "God of War Ragnarök",
-        genero: "Ação e Aventura 3º Pessoa",
-        plataformas: "PC - Console",
-        imagem: "https://upload.wikimedia.org/wikipedia/pt/a/a5/God_of_War_Ragnar%C3%B6k_capa.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled&_=20211212165107"
+const API_KEY = "b8a4ce7d0c9c4947ae35b929857ca824"; 
+const BASE_URL = "https://api.rawg.io/api/games";
 
-    },
-    {
-        id: 2,
-        titulo: "Spider-Man 2",
-        genero: "Ação e Aventura Mundo Aberto",
-        plataformas: "PC - Console",
-        imagem: "https://upload.wikimedia.org/wikipedia/pt/6/64/Spider-Man_2_2023_capa.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled&_=20231026180647"
-    },
-    {
-        id: 3,
-        titulo: "GTA VI",
-        genero: "Ação e Aventura Mundo Aberto",
-        plataformas: "Console",
-        imagem: "https://upload.wikimedia.org/wikipedia/pt/4/46/Grand_Theft_Auto_VI.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
-    },
-    {
-        id: 4,
-        titulo: "Shadow of the Tomb Raider",
-        genero: "Ação e Aventura 3º Pessoa",
-        plataformas: "PC - Console",
-        imagem: "https://upload.wikimedia.org/wikipedia/pt/f/f7/Shadow_of_the_Tomb_Raider_capa.png?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-        id: 5,
-        titulo: "Lies of P",
-        genero: "Soulslike",
-        plataformas: "PC - Console",
-        imagem: "https://upload.wikimedia.org/wikipedia/pt/d/de/Lies_of_p_cover_art.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-        id: 6,
-        titulo: "Pokémon FireRed",
-        genero: "RPG",
-        plataformas: "Console",
-        imagem: "https://geekgamer-capas.nyc3.cdn.digitaloceanspaces.com/8z8yo0f3.jpg"
-    },
-    {
-        id: 7,
-        titulo: "Minecraft",
-        genero: "Sandbox",
-        plataformas: "Multiplataforma",
-        imagem: "https://upload.wikimedia.org/wikipedia/pt/9/9c/Minecraft_capa.png?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-        id: 8,
-        titulo: "Red Dead Redemption 2",
-        genero: "Ação e Aventura Mundo Aberto",
-        plataformas: "PC - Console",
-        imagem: "https://thumb.wikimedia.org/wikipedia/pt/thumb/e/e7/Red_Dead_Redemption_2.png/330px-Red_Dead_Redemption_2.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
-    },
-    {
-        id: 9,
-        titulo: "Hollow Knight",
-        genero: "Metroidvania de Ação e Aventura",
-        plataformas: "PC - Console",
-        imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnDkwocurIgKxBKwmDqQiNhO6s0BTeyJk9WncUD4pGmlExCkFfbXNeRKI&s=10"
-    },
-    {
-        id: 10,
-        titulo: "Resident Evil 4",
-        genero: "Survival Horror",
-        plataformas: "PC - Console",
-        imagem: "https://geekgamer-capas.nyc3.cdn.digitaloceanspaces.com/ntqqk9u0.jpg"
-    }
-];
+let jogos = [];
 
 const listaJogos = document.getElementById("lista-jogos");
+const campoBusca = document.getElementById("campo-busca");
+const formJogo = document.getElementById("form-jogo");
+
+async function carregarJogosAPI(termoBusca = "") {
+    listaJogos.innerHTML = `<p class="text-secondary">Carregando jogos...</p>`;
+
+    try {
+        const url = termoBusca
+            ? `${BASE_URL}?key=${API_KEY}&search=${encodeURIComponent(termoBusca)}&page_size=12`
+            : `${BASE_URL}?key=${API_KEY}&page_size=12`;
+
+        const resposta = await fetch(url);
+        const dados = await resposta.json();
+
+        jogos = dados.results.map((item) => ({
+            id: item.id,
+            titulo: item.name,
+            genero: item.genres.map((g) => g.name).join(", ") || "Não informado",
+            plataformas: item.parent_platforms
+                ? item.parent_platforms.map((p) => p.platform.name).join(" - ")
+                : "Multiplataforma",
+            imagem: item.background_image || "https://placehold.co/300x400/181b20/9ca3af?text=Sem+Capa"
+        }));
+
+        renderizarJogos(jogos);
+    } catch (erro) {
+        console.error("Erro ao buscar jogos:", erro);
+        listaJogos.innerHTML = `<p class="text-danger">Erro ao carregar jogos da API. Verifique sua chave.</p>`;
+    }
+}
 
 function renderizarJogos(lista) {
     listaJogos.innerHTML = "";
 
     lista.forEach((jogo) => {
         const li = document.createElement("li");
+        li.className = "col";
 
         li.innerHTML = `
-            <article>
-                <img src="${jogo.imagem}" alt="Capa do jogo ${jogo.titulo}">
-                <div>
-                    <h2>${jogo.titulo}</h2>
-                    <span>Gênero: ${jogo.genero}</span>
-                    <span>Plataformas: ${jogo.plataformas}</span>
-                    <button onclick="removerJogo(${jogo.id})">Remover</button>
+            <div class="card h-100 shadow-sm">
+                <img src="${jogo.imagem}" class="card-img-top" alt="Capa de ${jogo.titulo}">
+                <div class="card-body d-flex flex-column">
+                    <h2 class="card-title h6 fw-bold">${jogo.titulo}</h2>
+                    <p class="card-text small text-secondary mb-1">Gênero: ${jogo.genero}</p>
+                    <p class="card-text small text-secondary mb-3">Plataformas: ${jogo.plataformas}</p>
+                    <button onclick="removerJogo(${jogo.id})" class="btn btn-outline-danger btn-sm mt-auto">
+                        Remover
+                    </button>
                 </div>
-            </article>
+            </div>
         `;
 
         listaJogos.appendChild(li);
     });
 }
 
-renderizarJogos(jogos);
-
 function removerJogo(id) {
     jogos = jogos.filter((jogo) => jogo.id !== id);
-
     renderizarJogos(jogos);
 }
 
-const campoBusca = document.getElementById("campo-busca");
-
+let timerBusca;
 campoBusca.addEventListener("input", () => {
-    const termo = campoBusca.value.toLowerCase();
-
-    const jogosFiltrados = jogos.filter((jogo) => {
-        return (
-            jogo.titulo.toLowerCase().includes(termo) ||
-            jogo.genero.toLocaleLowerCase().includes(termo)
-        );
-    });
-
-    renderizarJogos(jogosFiltrados);
+    clearTimeout(timerBusca);
+    timerBusca = setTimeout(() => {
+        const termo = campoBusca.value.trim();
+        carregarJogosAPI(termo);
+    }, 500);
 });
-
-const formJogo = document.getElementById("form-jogo");
 
 formJogo.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const titulo = document.getElementById("titulo").value;
-    const genero = document.getElementById("genero").value;
-    const plataformas = document.getElementById("plataformas").value;
-    const imagemInput = document.getElementById("imagem").value;
-
     const novoJogo = {
         id: Date.now(),
-        titulo: titulo,
-        genero: genero,
-        plataformas: plataformas,
-        imagem: imagemInput || "https://placehold.co/300x400/181b20/9ca3af?text=Sem+Capa"
-
+        titulo: document.getElementById("titulo").value,
+        genero: document.getElementById("genero").value,
+        plataformas: document.getElementById("plataformas").value,
+        imagem: document.getElementById("imagem").value || "https://placehold.co/300x400/181b20/9ca3af?text=Sem+Capa"
     };
 
-    jogos.push(novoJogo);
+    jogos.unshift(novoJogo); 
     renderizarJogos(jogos);
     formJogo.reset();
 });
+
+carregarJogosAPI();
