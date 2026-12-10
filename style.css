@@ -1,196 +1,20 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body { 
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #0f1115;
-    color: #f3f4f6;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    border-bottom: 2px solid #232730;
-}
-
-nav a {
-    text-decoration: none;
-    color: #9ca3af;
-    font-weight: 500;
-    transition: color 0,5s;
-    padding: 5px;
-}
-
-nav a:hover {
-    color: #f3f4f6;
-}
-
-main {
-    padding: 32px;
-    max-width: 1200px; 
-    margin: 0 auto;
-}
-
-ul {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 24px;
-}
-
-article{
-    background: #181b20;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid #232730;
-    height: 100%;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    border: 1px solid #232730;
-}
-
-article:hover {
-    transform: translateY(-6px) scale(1.02); 
-    border-color: #2563eb; 
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5); 
-}
-
-article img {
-    width: 100%;
-    height: 340px;
+.card-img-top {
+    height: 220px;
     object-fit: cover;
-    display: block;
-    object-position: top;
 }
 
-article div {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-article h2 {
-    font-size: 1.1rem;
-    color: #f3f4f6;
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #0d6efd;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5) !important;
 }
 
-article span {
-    font-size: 0.8rem;
-    color: #9ca3af;
-}
-
-article button {
-    background-color: #232730;
-    color: #f87171;
-    border: none;
-    padding: 8px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-#campo-busca {
-    width: 100%;
-    max-width: 400px;
-    padding: 10px 14px;
-    margin-bottom: 24px;
-    border-radius: 8px;
-    border: 1px solid #232730;
-    background: #181b20;
-    color: #f3f4f6;
-}
-
-#form-jogo {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 24px;
-}
-
-#form-jogo input {
-    flex: 1 1 180px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid #232730;
-    background: #181b20;
-    color: #f3f4f6;
-}
-
-#form-jogo button {
-    padding: 10px 18px;
-    border-radius: 8px;
-    border: none;
-    background: #2563eb;
-    color: #ffffff;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-#form-jogo button:hover {
-    background: #1d4ed8;
-}
-
-/* Responsividade para celulares e telas pequenas */
-@media (max-width: 600px) {
-    header {
-        padding: 16px;
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-    }
-
-    header h1 {
-        font-size: 1.4rem;
-    }
-
-    main {
-        padding: 16px;
-    }
-
-    /* Faz a busca e os campos do formulário ocuparem 100% da largura com conforto */
-    #campo-busca {
-        max-width: 100%;
-        margin-bottom: 16px;
-    }
-
-    #form-jogo {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    #form-jogo input,
-    #form-jogo button {
-        width: 100%;
-        flex: none;
-    }
-
-    /* Coloca 2 cards lado a lado no celular */
-    #lista-jogos {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    /* Ajusta a proporção da capa e textos para caberem bem em 2 colunas */
-    article img {
-        height: 190px;
-        object-fit: cover;
-    }
-
-    article div {
-        padding: 10px;
-    }
-
-    article h2 {
-        font-size: 0.95rem;
-    }
-
-    article span {
-        font-size: 0.75rem;
-    }
-
-    article button {
-        padding: 6px;
-        font-size: 0.8rem;
-        margin-top: 8px;
+@media (max-width: 576px) {
+    .card-img-top {
+        height: 160px;
     }
 }
